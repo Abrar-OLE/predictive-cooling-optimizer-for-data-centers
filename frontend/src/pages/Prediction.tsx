@@ -31,7 +31,7 @@ export interface PredictionFormValues {
   chiller_energy: number;
 }
 
-export const NOMINAL_DEFAULTS: PredictionFormValues = {
+const NOMINAL_DEFAULTS: PredictionFormValues = {
   chilled_water_rate: 95.0,
   cooling_water_temp: 32.0,
   building_load: 510.0,
@@ -43,7 +43,7 @@ export const NOMINAL_DEFAULTS: PredictionFormValues = {
   chiller_energy: 128.0,
 };
 
-export const TRAINING_SUPPORT_BOUNDS: Record<
+const TRAINING_SUPPORT_BOUNDS: Record<
   string,
   { min: number; max: number; unit: string; label: string }
 > = {
@@ -85,7 +85,7 @@ export const TRAINING_SUPPORT_BOUNDS: Record<
   },
 };
 
-export function getTrainingSupportWarning(
+function getTrainingSupportWarning(
   field: string,
   val: number
 ): string | null {
@@ -97,7 +97,7 @@ export function getTrainingSupportWarning(
   return null;
 }
 
-export const CANONICAL_BASELINE_HISTORY = Array.from({ length: 13 }, (_, i) => ({
+const CANONICAL_BASELINE_HISTORY = Array.from({ length: 13 }, (_, i) => ({
   Energy: [115.0, 118.0, 120.0, 122.0, 121.0, 125.0, 128.0, 130.0, 127.0, 124.0, 122.0, 126.0, 125.0][i],
   'Building Load (RT)': 480.0 + i * 5,
   'Outside Temperature (F)': 80.0 + (i % 4),
@@ -110,7 +110,7 @@ export const CANONICAL_BASELINE_HISTORY = Array.from({ length: 13 }, (_, i) => (
   'Chiller Energy Consumption (kWh)': [115.0, 118.0, 120.0, 122.0, 121.0, 125.0, 128.0, 130.0, 127.0, 124.0, 122.0, 126.0, 125.0][i],
 }));
 
-export const SCENARIO_PRESETS: Record<
+const SCENARIO_PRESETS: Record<
   string,
   { label: string; description: string; values: PredictionFormValues }
 > = {

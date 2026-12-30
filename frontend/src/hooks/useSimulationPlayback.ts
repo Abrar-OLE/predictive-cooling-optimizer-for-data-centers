@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { getSampleData } from '../api/data';
 import { simulationStep } from '../api/simulation';
 import type {
@@ -31,20 +31,15 @@ export function useSimulationPlayback(): UseSimulationPlaybackReturn {
     []
   );
 
-  const controllerRef = useRef<SimulationPlaybackController | null>(null);
-  if (!controllerRef.current) {
-    controllerRef.current = new SimulationPlaybackController(apiClient, {
+  const [controller] = useState(() =>
+    new SimulationPlaybackController(apiClient, {
       stepIntervalMs: 1000,
       maxHistory: 100,
-    });
-  }
-
-  const [state, setState] = useState<SimulationControllerState>(() =>
-    controllerRef.current!.getState()
+    })
   );
+  const [state, setState] = useState<SimulationControllerState>(() => controller.getState());
 
   useEffect(() => {
-    const controller = controllerRef.current!;
     const unsubscribe = controller.subscribe((newState) => {
       setState(newState);
     });
@@ -55,13 +50,13 @@ export function useSimulationPlayback(): UseSimulationPlaybackReturn {
       unsubscribe();
       controller.destroy();
     };
-  }, []);
+  }, [controller]);
 
   return {
     ...state,
-    startPlayback: () => controllerRef.current?.start(),
-    pausePlayback: () => controllerRef.current?.pause(),
-    resetPlayback: () => controllerRef.current?.reset(),
-    retryInitialization: () => controllerRef.current?.init(),
+    startPlayback: () => controller.start(),
+    pausePlayback: () => controller.pause(),
+    resetPlayback: () => controller.reset(),
+    retryInitialization: () => controller.init(),
   };
 }
