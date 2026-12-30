@@ -33,10 +33,11 @@ VITE_API_BASE_URL=http://localhost:8000
 
 ### Testing & Verification
 ```bash
-# Run unit and contract tests
-npm test -- --run
-
-# Validate production build and TypeScript types
+# Run the same checks as GitHub Actions
+npm ci
+npm run lint -- --deny-warnings
+npm run typecheck
+npm test
 npm run build
 ```
 

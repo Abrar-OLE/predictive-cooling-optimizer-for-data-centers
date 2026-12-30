@@ -364,6 +364,7 @@ test('5. Failed requests: Step failure does not advance sample index or add corr
 
   const state = controller.getState();
   assert.equal(state.playbackStatus, 'error');
+  assert.equal(callCount, 2, 'Only initialization and the failed step should run');
   assert.equal(state.stepError, '500 Internal Server Error in XGBoost pipeline');
   assert.equal(state.currentStepIndex, 0, 'Current step index must NOT advance on failure');
   assert.equal(state.chartHistory.length, 1, 'No corrupted chart point added on failure');
