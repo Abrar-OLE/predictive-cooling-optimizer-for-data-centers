@@ -17,6 +17,7 @@ import { SectionHeader } from '../components/ui/SectionHeader';
 import { Button } from '../components/ui/Button';
 import { EnergyTempTradeoffChart } from '../components/optimization/EnergyTempTradeoffChart';
 import { getSampleData } from '../api/data';
+import { formatEnergyReduction } from '../components/optimization/formatEnergyReduction';
 import { optimizeCooling } from '../api/optimization';
 import type { CandidatePoint, OptimizationResponse } from '../types';
 
@@ -476,7 +477,7 @@ export const Optimization: React.FC = () => {
           <div className="flex flex-col justify-center h-full py-1">
             <div className="flex items-baseline gap-2 mb-2">
               <span className="text-3xl font-extrabold text-emerald-400 number-mono">
-                {activeResult ? `-${activeResult.estimated_energy_reduction_kwh.toFixed(2)}` : '0.00'}
+                {formatEnergyReduction(activeResult?.estimated_energy_reduction_kwh ?? 0)}
               </span>
               <span className="text-sm font-medium text-slate-400">kWh / cycle</span>
             </div>
@@ -726,7 +727,7 @@ export const Optimization: React.FC = () => {
             <Zap className="w-4 h-4 text-cyan-400 shrink-0 mt-0.5" />
             <div>
               <strong className="text-slate-200">Chained Prediction Pipeline:</strong>{' '}
-              Temperature predictions are computed via the canonical chained architecture: the energy model first predicts instantaneous power consumption, which is then dynamically injected as the <code className="text-cyan-300 bg-cyan-950/40 px-1 py-0.5 rounded font-mono text-[11px]">Chiller Energy Consumption (kWh)</code> feature into the temperature model's 46-feature vector.
+              Temperature predictions are computed via the canonical chained architecture: the energy model first predicts chiller energy use in kWh, which is then dynamically injected as the <code className="text-cyan-300 bg-cyan-950/40 px-1 py-0.5 rounded font-mono text-[11px]">Chiller Energy Consumption (kWh)</code> feature into the temperature model's 46-feature vector.
             </div>
           </div>
 

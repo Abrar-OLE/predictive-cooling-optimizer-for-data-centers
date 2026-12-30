@@ -58,7 +58,7 @@ export const Models: React.FC = () => {
         <GlassCard
           variant="accent"
           title="Chiller Energy Prediction Model"
-          subtitle="Estimates instantaneous chiller electrical consumption (kWh)"
+          subtitle="Estimates chiller energy consumption (kWh)"
           badge={
             <span className="text-[10px] font-mono uppercase bg-cyan-500/20 text-cyan-300 px-1.5 py-0.5 rounded">
               Primary Regressor
