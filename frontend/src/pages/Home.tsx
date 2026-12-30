@@ -59,7 +59,7 @@ export const Home: React.FC = () => {
         </p>
 
         <p className="text-xs sm:text-sm text-slate-400 max-w-2xl leading-relaxed mb-6">
-          High-dimensional predictive optimization pipeline for thermal management. Continuously forecasts chiller power consumption and 1-hour forward cooling water temperatures to dynamically trim cooling energy while guaranteeing critical thermal thresholds.
+          Forecast chiller energy use and the cooling water temperature one hour ahead. Compare simulated flow adjustments against a chosen temperature limit.
         </p>
 
         <div className="flex flex-wrap items-center justify-center gap-3">
@@ -166,7 +166,7 @@ export const Home: React.FC = () => {
                 <span className="text-[11px] font-mono text-blue-400">03. PRIMARY INFERENCE</span>
                 <h4 className="text-sm font-semibold text-white mt-1">Energy Model</h4>
                 <p className="text-xs text-slate-400 mt-1 leading-relaxed">
-                  XGBoost regression predicts instantaneous power draw in kWh.
+                  XGBoost regression predicts chiller energy use in kWh.
                 </p>
               </div>
               <div className="mt-3 text-[11px] text-slate-400 font-mono">R² = 0.9891</div>
@@ -214,7 +214,7 @@ export const Home: React.FC = () => {
                 Live Analytics Dashboard
               </h3>
               <p className="text-xs text-slate-400 mt-1.5 leading-relaxed">
-                Inspect real-time telemetry playback, live power curves, and thermal headroom trends.
+                Inspect real-time telemetry playback, energy forecasts, and thermal headroom trends.
               </p>
             </div>
             <div className="mt-4 pt-3 border-t border-white/5 flex items-center gap-1.5 text-xs text-cyan-400 font-medium">

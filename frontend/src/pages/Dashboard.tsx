@@ -86,7 +86,7 @@ export const Dashboard: React.FC = () => {
   const sampleNum = currentStepIndex + 1;
   const isAtEnd = sampleNum >= totalSteps || playbackStatus === 'completed';
 
-  // Chiller power delta calculation
+  // Chiller energy delta calculation
   const energyDelta = currentFrame
     ? (() => {
         const diff = currentFrame.predicted_energy_kwh - currentFrame.lagged_energy_kwh;
@@ -103,7 +103,7 @@ export const Dashboard: React.FC = () => {
       {/* 1. Header & Controls Ribbon */}
       <SectionHeader
         title="Live Telemetry Analytics"
-        subtitle="Deterministic simulation replay, predictive power forecasting, and thermal constraint monitoring."
+        subtitle="Deterministic simulation replay, energy forecasting, and thermal constraint monitoring."
         badge={
           <span
             className={`text-[11px] font-medium px-2.5 py-0.5 rounded-full border transition-colors ${
@@ -233,7 +233,7 @@ export const Dashboard: React.FC = () => {
       {/* 3. Primary KPI Row */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <KpiCard
-          label="Chiller Power Consumption"
+          label="Chiller Energy Consumption"
           value={currentFrame ? currentFrame.predicted_energy_kwh.toFixed(2) : '—'}
           unit="kWh"
           icon={<Zap className="w-4 h-4" />}
@@ -279,7 +279,7 @@ export const Dashboard: React.FC = () => {
         {/* Chart 1: Energy Consumption Chart */}
         <GlassCard
           title="Chiller Energy Consumption Forecast"
-          subtitle="Predicted instantaneous power (kWh) vs historical lagged readings"
+          subtitle="Predicted chiller energy (kWh) vs. the prior reading"
           badge={
             <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-white/5 text-slate-300 border border-white/10">
               XGBoost R² 0.9891

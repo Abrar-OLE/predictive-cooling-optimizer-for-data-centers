@@ -568,7 +568,7 @@ export const Prediction: React.FC = () => {
                       </span>
                     ) : (
                       <span className="text-[11px] text-slate-400 mt-0.5 block">
-                        Preceding baseline electric power consumption
+                        Chiller energy used in the preceding interval
                       </span>
                     )}
                   </div>
@@ -873,8 +873,8 @@ export const Prediction: React.FC = () => {
           {/* Energy Output Card */}
           <GlassCard
             variant="accent"
-            title="Chiller Power Demand"
-            subtitle="Predicted instantaneous power consumption"
+            title="Chiller Energy Forecast"
+            subtitle="Predicted energy consumption (kWh)"
             badge={
               <span className="text-[10px] font-mono uppercase bg-cyan-500/20 text-cyan-300 px-1.5 py-0.5 rounded">
                 Primary Model
