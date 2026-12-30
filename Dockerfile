@@ -9,7 +9,9 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     curl libgomp1 \
     && rm -rf /var/lib/apt/lists/*
 
-# Install Python dependencies
+# Isolate Python dependencies from the system interpreter.
+RUN python -m venv /opt/venv
+ENV PATH="/opt/venv/bin:${PATH}"
 COPY requirements.txt .
 RUN pip install --no-cache-dir --require-hashes --only-binary=:all: -r requirements.txt
 
